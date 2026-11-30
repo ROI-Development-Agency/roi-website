@@ -3927,3 +3927,16 @@ textarea:focus-visible,
 .trust-logos img { height: 38px; width: auto; opacity: 0.92; transition: opacity 0.3s ease; }
 .trust-logos a:hover img { opacity: 1; }
 @media (max-width: 768px) { .trust { padding: 40px 24px; } .trust-logos { gap: 32px; } .trust-logos img { height: 30px; } }
+
+/* ============= SELECTED WORK — Instagram embeds ============= */
+.reels { background: var(--paper-warm); padding: 120px 60px; }
+.reels-inner { max-width: 1240px; margin: 0 auto; }
+.reels-header { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+.reels-header .section-label { justify-content: center; }
+.reels-header .section-label::before { display: none; }
+.reels-title { font-family: 'Fraunces', serif; font-size: clamp(32px, 4.4vw, 56px); font-weight: 300; letter-spacing: -0.02em; margin-top: 16px; }
+.reels-title .italic { font-style: italic; color: var(--dark-cyan); }
+.reels-sub { font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.7; color: rgba(15,36,36,0.65); margin-top: 16px; }
+.reels-grid { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+.reels-grid .instagram-media { margin: 0 !important; min-width: 300px !important; max-width: 340px !important; flex: 0 1 340px; }
+@media (max-width: 768px) { .reels { padding: 72px 16px; } }
