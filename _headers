@@ -18,8 +18,9 @@
 /*.svg
   Cache-Control: public, max-age=31536000
 
-## Stylesheet & scripts are unhashed — cache a day but always revalidate
+## Stylesheet & scripts are unhashed — always revalidate so deploys take effect immediately
+## (asset links also carry a ?v= version query that is bumped each deploy)
 /*.css
-  Cache-Control: public, max-age=86400, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
 /*.js
-  Cache-Control: public, max-age=86400, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
