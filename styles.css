@@ -3907,3 +3907,23 @@ textarea:focus-visible,
 .client-cell-static:hover .client-name { color: var(--ink); }
 /* Close the grid's outer rectangle so a partial last row reads as intentional */
 .client-grid { border-right: 1px solid rgba(32, 80, 80, 0.15); border-bottom: 1px solid rgba(32, 80, 80, 0.15); }
+
+/* CTA tile that completes the client grid (even 2x3) and converts */
+.client-cell-cta { background: var(--dark-cyan-deep); cursor: pointer; }
+.client-cell-cta:hover { background: var(--ink); transform: translateY(-2px); }
+.client-cell-cta .client-num { color: var(--greyish-cyan); }
+.client-cell-cta .client-name { color: var(--super-white); }
+.client-cell-cta:hover .client-name { color: var(--gold); }
+.client-cell-cta .client-desc { color: rgba(255,255,255,0.72); }
+.client-cell-cta .client-visit { color: var(--gold); }
+.client-cell-cta:hover .client-visit { color: var(--gold); }
+.client-cell-cta:hover .client-visit .arrow { transform: translate(3px,-3px); }
+
+/* ============= TRUST STRIP (early credibility) ============= */
+.trust { background: var(--paper); padding: 54px 60px; border-top: 1px solid rgba(15,36,36,0.08); border-bottom: 1px solid rgba(15,36,36,0.08); }
+.trust-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.trust-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(15,36,36,0.5); }
+.trust-logos { display: flex; align-items: center; justify-content: center; gap: 56px; flex-wrap: wrap; }
+.trust-logos img { height: 38px; width: auto; opacity: 0.92; transition: opacity 0.3s ease; }
+.trust-logos a:hover img { opacity: 1; }
+@media (max-width: 768px) { .trust { padding: 40px 24px; } .trust-logos { gap: 32px; } .trust-logos img { height: 30px; } }
