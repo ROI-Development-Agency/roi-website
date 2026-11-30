@@ -3928,7 +3928,7 @@ textarea:focus-visible,
 .trust-logos a:hover img { opacity: 1; }
 @media (max-width: 768px) { .trust { padding: 40px 24px; } .trust-logos { gap: 32px; } .trust-logos img { height: 30px; } }
 
-/* ============= SELECTED WORK — Instagram embeds ============= */
+/* ============= SELECTED WORK — custom reel gallery + lightbox ============= */
 .reels { background: var(--paper-warm); padding: 120px 60px; }
 .reels-inner { max-width: 1240px; margin: 0 auto; }
 .reels-header { text-align: center; max-width: 640px; margin: 0 auto 56px; }
@@ -3937,6 +3937,37 @@ textarea:focus-visible,
 .reels-title { font-family: 'Fraunces', serif; font-size: clamp(32px, 4.4vw, 56px); font-weight: 300; letter-spacing: -0.02em; margin-top: 16px; }
 .reels-title .italic { font-style: italic; color: var(--dark-cyan); }
 .reels-sub { font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.7; color: rgba(15,36,36,0.65); margin-top: 16px; }
-.reels-grid { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
-.reels-grid .instagram-media { margin: 0 !important; min-width: 300px !important; max-width: 340px !important; flex: 0 1 340px; }
-@media (max-width: 768px) { .reels { padding: 72px 16px; } }
+.reels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+.reel-card {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 5;
+  border: none; padding: 0; margin: 0; cursor: pointer; overflow: hidden;
+  border-radius: 14px; background: var(--dark-cyan-deep);
+  box-shadow: 0 14px 30px -18px rgba(22,56,56,0.5);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.reel-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+.reel-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,24,24,0.72) 0%, rgba(10,24,24,0.12) 42%, rgba(10,24,24,0) 70%); }
+.reel-card:hover { transform: translateY(-4px); box-shadow: 0 24px 46px -20px rgba(22,56,56,0.6); }
+.reel-card:hover img { transform: scale(1.06); }
+.reel-play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 52px; height: 52px; border-radius: 50%; z-index: 2;
+  background: rgba(228,184,60,0.95); box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.reel-play::before { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%,-50%); border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--ink); }
+.reel-card:hover .reel-play { transform: translate(-50%,-50%) scale(1.1); background: var(--gold); }
+.reel-meta { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; text-align: left; }
+.reel-client { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600; color: #fff; letter-spacing: 0.01em; line-height: 1.3; display: block; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+
+/* Lightbox */
+.reel-lightbox { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; background: rgba(8,20,20,0.86); backdrop-filter: blur(6px); padding: 24px; }
+.reel-lightbox.open { display: flex; }
+.reel-lightbox-stage { width: 100%; max-width: 420px; display: flex; align-items: center; justify-content: center; }
+.reel-lightbox-stage.yt { max-width: 880px; }
+.reel-lightbox-stage iframe { width: 100%; border: none; border-radius: 14px; background: #000; }
+.reel-lightbox-stage.ig iframe { height: 86vh; max-height: 720px; }
+.reel-lightbox-stage.yt iframe { aspect-ratio: 16 / 9; height: auto; }
+.reel-lightbox-close { position: absolute; top: 20px; right: 24px; width: 46px; height: 46px; border-radius: 50%; border: none; background: rgba(255,255,255,0.14); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; transition: background 0.2s ease; }
+.reel-lightbox-close:hover { background: rgba(255,255,255,0.28); }
+@media (max-width: 768px) { .reels { padding: 72px 20px; } .reels-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
