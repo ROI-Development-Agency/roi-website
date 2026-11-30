@@ -3862,3 +3862,39 @@ textarea:focus-visible,
 }
 .faq-a a { color: var(--dark-cyan); border-bottom: 1px solid var(--gold); }
 @media (max-width: 768px) { .faq { padding: 80px 24px; } }
+
+/* ============= BRAND SHOWCASE (replaces stock accent) ============= */
+.showcase { background: var(--paper-warm); padding: 120px 60px; }
+.showcase-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: center;
+}
+.showcase-copy { max-width: 520px; }
+.showcase-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 4.4vw, 58px);
+  font-weight: 300; line-height: 1.04; letter-spacing: -0.02em;
+  margin: 20px 0 22px;
+}
+.showcase-title .italic { font-style: italic; color: var(--dark-cyan); }
+.showcase-text {
+  font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.7;
+  color: rgba(15,36,36,0.7); margin-bottom: 26px;
+}
+.showcase-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.showcase-tag {
+  font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.04em; color: var(--dark-cyan);
+  border: 1px solid rgba(32,80,80,0.28); border-radius: 999px; padding: 8px 15px;
+}
+.showcase-media {
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(22,56,56,0.45);
+}
+.showcase-media img { width: 100%; height: auto; display: block; }
+@media (max-width: 920px) {
+  .showcase { padding: 72px 24px; }
+  .showcase-inner { grid-template-columns: 1fr; gap: 40px; }
+  .showcase-copy { max-width: none; order: 1; }
+  .showcase-media { order: 2; max-width: 460px; margin: 0 auto; }
+}
