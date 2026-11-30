@@ -3864,10 +3864,10 @@ textarea:focus-visible,
 @media (max-width: 768px) { .faq { padding: 80px 24px; } }
 
 /* ============= BRAND SHOWCASE (replaces stock accent) ============= */
-.showcase { background: var(--paper-warm); padding: 120px 60px; }
+.showcase { background: var(--paper-warm); padding: 130px 60px; }
 .showcase-inner {
-  max-width: 1400px; margin: 0 auto;
-  display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: center;
+  max-width: 1240px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 440px; gap: 90px; align-items: center;
 }
 .showcase-copy { max-width: 520px; }
 .showcase-title {
@@ -3888,8 +3888,10 @@ textarea:focus-visible,
   border: 1px solid rgba(32,80,80,0.28); border-radius: 999px; padding: 8px 15px;
 }
 .showcase-media {
+  max-width: 440px; justify-self: end;
+  border: 1px solid rgba(15,36,36,0.08);
   border-radius: 20px; overflow: hidden;
-  box-shadow: 0 40px 80px -30px rgba(22,56,56,0.45);
+  box-shadow: 0 30px 70px -32px rgba(22,56,56,0.4);
 }
 .showcase-media img { width: 100%; height: auto; display: block; }
 @media (max-width: 920px) {
