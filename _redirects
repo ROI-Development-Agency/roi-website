@@ -13,8 +13,10 @@ http://wondrous-croissant-7e001e.netlify.app/*   https://roidevelopment.agency/:
 /privacy     /privacy.html     200
 /website-care /website-care.html 200
 /work        /work.html        200
+/ai-marketing-system /ai-marketing-system.html 200
 
 # Blog posts — clean URLs
+/blog/ai-marketing-system-for-gyms-and-wellness-businesses /blog-ai-marketing-system-for-gyms-and-wellness-businesses.html 200
 /blog/audit-your-marketing            /blog-audit-your-marketing.html            200
 /blog/social-media-service-businesses /blog-social-media-service-businesses.html 200
 /blog/ai-in-marketing                 /blog-ai-in-marketing.html                 200
