@@ -4008,7 +4008,16 @@ textarea:focus-visible,
   padding: 180px 60px 120px;
 }
 .product-hero-anchor { position: absolute; right: -40px; bottom: -60px; width: 360px; opacity: 0.08; filter: brightness(0) invert(1); pointer-events: none; }
+.product-hero-grid { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 56px; align-items: center; }
+.product-hero-grid .product-hero-inner { max-width: none; margin: 0; }
 .product-hero-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+.product-hero-media { display: flex; justify-content: center; }
+.phm-frame { position: relative; width: 100%; max-width: 300px; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: #0c1f1d; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 34px 80px rgba(0,0,0,0.5); }
+.phm-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phm-sound { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 9px 17px; border-radius: 999px; border: none; cursor: pointer; background: rgba(12,31,29,0.74); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; transition: background .2s ease, opacity .3s ease, transform .2s ease; }
+.phm-sound:hover { background: rgba(12,31,29,0.92); transform: translateX(-50%) translateY(-1px); }
+.phm-sound .phm-sound-ic { font-size: 11px; }
+.phm-sound.is-hidden { opacity: 0; pointer-events: none; }
 .product-hero-eyebrow { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 26px; }
 .product-hero-title { font-family: 'Fraunces', serif; font-size: clamp(40px, 6.4vw, 88px); font-weight: 300; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 28px; max-width: 14ch; }
 .product-hero-title .italic { font-style: italic; color: var(--gold); }
@@ -4111,6 +4120,8 @@ textarea:focus-visible,
 
 @media (max-width: 900px) {
   .product-hero { padding: 140px 24px 90px; }
+  .product-hero-grid { grid-template-columns: 1fr; gap: 44px; }
+  .phm-frame { max-width: 264px; }
   .flow, .get, .dash, .product-pricing, .product-proof { padding: 80px 24px; }
   .example-section { padding: 70px 24px; }
   .example-box { padding: 34px 26px; }

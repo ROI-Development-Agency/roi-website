@@ -114,13 +114,25 @@
 <!-- HERO -->
 <section class="product-hero">
   <img src="anchor-detailed.webp" alt="" class="product-hero-anchor" aria-hidden="true" width="390" height="500">
-  <div class="product-hero-inner">
-    <div class="product-hero-eyebrow">The AI Marketing System</div>
-    <h1 class="product-hero-title">Your own AI marketing team, built around <span class="italic">your business.</span></h1>
-    <p class="product-hero-sub">A custom AI system that handles the strategy, planning and content work a marketing agency would normally do, for a one-time build fee. It runs on your own computer, with your own AI account.</p>
-    <div class="product-hero-actions">
-      <a href="contact.html" class="btn-gold" data-cal-link="kennedy-matiasi/discovery" data-cal-config='{"theme":"light"}'>Book a free strategy call <span class="arrow">→</span></a>
-      <a href="#how" class="btn-ghost">See how it works</a>
+  <div class="product-hero-grid">
+    <div class="product-hero-inner">
+      <div class="product-hero-eyebrow">The AI Marketing System</div>
+      <h1 class="product-hero-title">Your own AI marketing team, built around <span class="italic">your business.</span></h1>
+      <p class="product-hero-sub">A custom AI system that handles the strategy, planning and content work a marketing agency would normally do, for a one-time build fee. It runs on your own computer, with your own AI account.</p>
+      <div class="product-hero-actions">
+        <a href="contact.html" class="btn-gold" data-cal-link="kennedy-matiasi/discovery" data-cal-config='{"theme":"light"}'>Book a free strategy call <span class="arrow">→</span></a>
+        <a href="#how" class="btn-ghost">See how it works</a>
+      </div>
+    </div>
+    <div class="product-hero-media">
+      <div class="phm-frame">
+        <video id="heroFilm" class="phm-video" playsinline muted loop autoplay preload="metadata" poster="aisystem-hero.webp?v=1204">
+          <source src="aisystem-hero-film.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="phm-sound" id="heroFilmSound" aria-label="Play the film with sound">
+          <span class="phm-sound-ic" aria-hidden="true">►</span><span class="phm-sound-txt">Tap for sound</span>
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -244,6 +256,10 @@
       <div class="dash-point dash-point-wide">
         <h3 class="dash-point-title">You approve what goes out</h3>
         <p>When your system writes a post, an email or a reply, it does not publish it. It places it in your dashboard as a draft that is waiting for you. You read it, then tap Approve or Request changes. Nothing goes public until you say yes, so you are always in control.</p>
+      </div>
+      <div class="dash-point dash-point-wide">
+        <h3 class="dash-point-title">Approve from your inbox</h3>
+        <p>You don't even have to log in. When something is ready, you get one calm email with the full post or design right there &mdash; and a single tap approves it and sends it live. Read it on your phone between clients, say yes, and it's done. The freedom of a marketing team, without the back-and-forth.</p>
       </div>
       <div class="dash-point">
         <h3 class="dash-point-title">Your own private dashboard</h3>
@@ -490,6 +506,25 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var film = document.getElementById('heroFilm');
+  var btn = document.getElementById('heroFilmSound');
+  if (!film || !btn) return;
+  btn.addEventListener('click', function () {
+    if (film.muted) {
+      film.muted = false;
+      film.currentTime = 0;
+      film.play();
+      btn.classList.add('is-hidden');
+    }
+  });
+  // If the viewer mutes again via controls elsewhere, bring the prompt back.
+  film.addEventListener('volumechange', function () {
+    if (film.muted) btn.classList.remove('is-hidden');
+  });
+})();
+</script>
 <script src="script.js?v=20261130"></script>
 <script src="cal-embed.js?v=20261130"></script>
 <script src="assistant.js?v=20261130"></script>
